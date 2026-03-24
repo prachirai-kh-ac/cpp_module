@@ -1,0 +1,890 @@
+1.
+mysql> INSERT INTO salespeople
+    -> VALUES
+    -> (1001,'Peel','London',.12),
+    -> (1002,'Serres','San Jose',.13),
+    -> (1004,'Motika','London',.11),
+    -> (1007,'Rifkin','Barcelona',.15),
+    -> (1003,'Axelrod','New York',.10);
+
+2. INSERT INTO customers VALUES
+    -> (2001,'Hoffman','London',100,1001),
+    -> (2002,'Giovanni','Rome',200,1003),
+    -> (2003,'Liu','San Jose',200,1002),
+    -> (2004,'Grass','Berlin',300,1002),
+    -> (2006,'Clemens','London',100,1001),
+    -> (2008,'Cisneros','San Jose',300,1007),
+    -> (2007,'Pereira','Rome',100,1004);
+
+3. INSERT INTO orders VALUES
+    -> (3001,18.69,'1990-10-03',2008,1007),
+    -> (3003,767.19,'1990-10-03',2001,1001),
+    -> (3002,1900.10,'1990-10-03',2007,1004),
+    -> (3005,5160.45,'1990-10-03',2003,1002),
+    -> (3006,1098.16,'1990-10-03',2008,1007),
+    -> (3009,1713.23,'1990-10-04',2002,1003),
+    -> (3007,75.75,'1990-10-04',2004,1002),
+    -> (3008,4723.00,'1990-10-05',2006,1001),
+    -> (3010,1309.95,'1990-10-06',2004,1002),
+    -> (3011,9891.88,'1990-10-06',2006,1001);
+
+--------------Assignment 2------------
+1) Which field of the Customers table is the primary key?
+ -> Cnum
+2) What is the 4th column of the Customers table?
+-> Rating
+3) What is another word for  row? For column?
+row -> row ,entity, tuple column -> method, attribute
+4) Why isn’t it possible to see the first five rows of a table?
+-> 
+
+--------Assignment 3----------------------
+1) Does ANSI recognize the data type DATE?
+yes it recognize the date data type in format of YYYY-MM-DD
+
+2) Which subdivision of SQL is used to insert values in tables?
+DML- Data manipulation language
+
+---------Assignemnt 4 -------------------------
+1) Write a select command that produces the order number, amount, and date for all rows in the Orders table.
+->select Onum , amt, Odate from orders;
+
+2) Write a query that produces all rows from the Customers table for which the salesperson’s number is 1001.
+->select * from customers where snum = 1001;
+
+
+3) Write a query that displays the Salespeople table with the columns in the following order: city, sname, snum, comm.
+->select city, sname, snum, comm from salespeople;
+
+4) Write a select command that produces the rating followed by the name of each customer in San Jose.
+->select rating,cname from customers where city = 'San Jose';
+
+5) Write a query that will produce the snum values of all salespeople (suppress the duplicates) with orders in the Orders table.
+-> select distinct(snum) from orders;
+
+-------------------Excerise 1 -----------------
+
+1. create table semp(empno char(4), empname char(20), basic float, deptno char(2), depthead char(4));
+2.create table sdept(deptno char(2), deptname char(15));
+3. insert into sdept values ('10','Development'), ('20','Training');
+4. insert into semp values 
+(0001, 'SUNIL', 6000, 10, NULL),
+(0002, 'HIREN', 8000, 20, NULL),
+(0003, 'ALI', 4000, 10, 0001),
+(0004, 'GEORGE', 6000, 20, 0002);
+
+s table
+create table S(`s#` varchar(20), sname varchar(30), status varchar(20), city varchar(20));
+insert into s values('S1','aman','10','Mumbai'),
+    -> ('S2','akash','20','Jaipur'),
+    -> ('S3','rahul','30','Bhopal'),
+    -> ('S4','sam','40','Tamil Nadu');
+
+p table
+create table P(`p#` varchar(20),Pname varchar(20), color varchar(20),weight int, city varchar(20));
+insert into P values
+    -> ('P1','Bolt','Red',12,'Delhi'),
+    -> ('P2','Nut','Blue',17,'Mumbai'),
+    -> ('P3','ram','yellow','50','delhi');
+
+j table
+create table J(`#J` varchar(20),Jname varchar(20), city varchar(20));
+insert into J values
+('J1','Mall','Delhi'),
+('J2','Road','Mumbai'),
+('J3','Office','Bhopal');
+
+spj table
+create table SPJ(`S#` varchar(20),`P#` varchar(20),`J#` varchar(20), QTY int);
+insert into SPJ values
+('S1','P1','J1',20),
+('S2','P2','J2',50),
+('S3','P3','J3',60);
+
+
+5. Display all the data from the S table.
+select *  from S;
+
+6. Display only the S# and SNAME fields from the S table.
+ select `s#`,sname from s;
+
+7. Display the PNAME and COLOR from the P table for the CITY=”London”.
+select pname,color from p where city = 'London';
+
+8. Display all the Suppliers from London.
+ select * from s where city = 'London';
+
+9. Display all the Suppliers from Paris or Athens.
+
+10. Display all the Projects in Athens.
+select * from s where city = 'Paris' or city = 'Athens';
+
+11. Display all the Partnames with the weight between 12 and 14 (inclusive of both).
+select Pname from p where weigth between 12 and 14;
+
+12. Display all the Suppliers with a Status greater than or equal to 20.
+select * from s where status >= 0;
+
+13. Display all the Suppliers except the Suppliers from London.
+select * from s where city != 'London';
+
+14. Display only the Cities from where the Suppliers come from.
+select distinct(city) from s;
+
+15. Assuming that the Part Weight is in GRAMS, display the same in MILLIGRAMS and KILOGRAMS.
+ select pname, weight as grams , weight * 1000 as "MILLIGRAMS",weight /1000 as "KILOGRAMS" from p;
+
+
+-----------------------------------------------------SQL Exercise 2-------------------------------------------------
+1. Display the Supplier table in the descending order of CITY.
+ select * from s order by city desc;
+
+2. Display the Part Table in the ascending order of CITY and within the city in the ascending order of Part names.
+select * from emp order by city, pname;
+
+3. Display all the Suppliers with a status between 10 and 20.
+select * from s where status between 10 and 20;
+
+
+4. Display all the Parts and their Weight, which are not in the range of 10 and 15.
+      select pname,weight from p
+    -> where weight Not between 10 and 15;
+
+5. Display all the Part names starting with the letter ‘S’.
+select pname from p where pname like 'S%';
+
+6. Display all the Suppliers, belonging to cities starting with the letter ‘L’.
+select * from s where cities like '%L%;
+
+7. Display all the Projects, with the third letter in JNAME as ‘n’.
+select * from j where jname like '__n%'; 
+
+
+
+-----------------Assignment 5--------------------------------------------------
+1) Write a query that will give you all orders for more than Rs. 1,000.
+ select * from orders where amt > 1000;
+
+2) Write a query that will give you the names and cities of all salespeople in London with a commission above .10.
+select sname,city from salespeople
+    -> where city = 'London' and comm > .10;
+
+
+3) Write a query on the Customers table whose output will exclude all customers with a rating <= 100, unless they are located in Rome.
+Select * from Customers
+-> WHERE Rating > 100 OR City = 'Rome';
+
+4) What will be the output from the following query?
+Select * from Orders
+where (amt < 1000 OR
+NOT (odate = ‘1990-10-03’
+AND cnum > 2003));
+->
+
+
+5) What will be the output of the following query?
+Select * from Orders
+where NOT ((odate = ‘1990-10-03’ OR snum
+>1006) AND amt >= 1500);
+->
+'
+6) What is a simpler way to write this query?
+Select snum, sname, city, comm From Salespeople where (comm > .12 OR comm <.14);
+
+
+
+------------------------Assignment –6--------------------------------------------------
+
+Using Special Operators in Conditions.
+
+1) Write two different queries that would produce all orders taken on October 3rd or 4th, 1990.
+-->select * from orders
+    -> where odate in(1990-10-03,1990-10-04);
+---> select * from orders
+where odate = '1990-10-03' or odate = '1990-10-04';
+
+
+2) Write a query that selects all of the customers serviced by Peel or Motika.
+(Hint: the snum field relates the two tables to one another).
+ select * from customers
+ where snum IN (select snum from salespeople where sname in('Peel','Motika'));
+ 
+    
+3) Write a query that will produce all the customers whose names begin with a letter from ‘A’ to ‘G’.
+select *  from customers 
+where cname like '[A-G]%';
+
+4) Write a query that selects all customers whose names begin with the letter ‘C’.
+select * from customers where cname like 'C%';
+
+
+5) Write a query that selects all orders except those with zeroes or NULLs in the amt field.
+select * from orders where amt is not null;
+
+
+-----------------------------------------------------------SQL Exercise 3--------------------------------------------------------------------------------------------------
+
+1. Display all the Supplier names with the initial letter capital.
+select concat(upper(substr(sname,1,1)),lower(substr(sname,2)))
+from s;
+
+
+2. Display all the Supplier names in upper case.
+select upper(sname) from s;
+
+3. Display all the Supplier names in lower case.
+select lower(sname) from s;
+
+4. Display all the Supplier names padded to 25 characters, with spaces on the left.
+select lpad(Sname,25,' ') from s;
+
+5. Display all the Supplier names (with ‘la’ replaced by ‘ro’).
+HINT: REPLACE.
+select replace(sname,'la','ro') from s;
+
+
+6. Implement the above command such that ‘l’ is replaced with ‘r’ and ‘a’ is replaced with ‘o’.
+select replace(replace(sname,'l','r'),'a','o') from s;
+
+7. Display the Supplier names and the lengths of the names.
+select sname, length(sname) from s;
+
+8. Use the soundex function to search for a supplier by the name of ‘BLOKE’.
+select * from s where soundex(sname) = soundex('BLOKE');
+
+9. Display the Supplier name and the status (as Ten, Twenty, Thirty, etc.).
+select sname,
+case
+when status = 10 then 'Ten'
+when status  = 20 then 'Twenty'
+when status = 30 then 'Thirty'
+end
+from s;
+
+10. Display the current day (e.g. Thursday).
+select dayname(sysdate()) from dual;
+
+
+
+
+
+--------------------------------------------Assignment –7-----------------------------------------------
+Summarizing Data with Aggregate Functions.
+
+
+1) Write a query that counts all orders for October 3.
+ select count(*) from orders where odate = '1990-10-03';
+
+2) Write a query that counts the number of different non-NULL city values in the Customers table.
+select count(distinct city) from customers;
+
+3) Write a query that selects each customer’s smallest order.
+select min(amt) from customers group by cnum;
+
+
+4) Write a query that selects the first customer, in alphabetical order, whose name begins with G.
+select  Min(cname) from customers
+where cname like 'g%'
+order by cname; 
+
+5) Write a query that selects the highest rating in each city.
+ select max(rating) from customers group by city;
+
+6) Write a query that counts the number of salespeople registering orders for each day. (If a salesperson has more than one order on a given day, he or she should be counted only once.).
+
+select count(distinct snum) from orders group by odate;
+
+
+----------------------Assignment –8------------------------------------------
+Formatting Query output.
+
+1) Assume each salesperson has a 12% commission. Write a query on the orders table that will produce the order number, the salesperson number, and the amount of the salesperson’s commission for that order.
+
+ select onum, snum , amt * 0.12
+from orders;
+
+
+2) Write a query on the Customers table that will find the highest rating in each city. Put the output in this form:
+For the city (city), the highest rating is : (rating).
+
+select concat("For the city" , city) , concat("The highest rating is: ",max(rating)) from customers group by city;
+
+
+3) Write a query that lists customers in descending order of rating. Output the rating field first, followed by the customer’s name and number.
+
+select rating, cname, cnum 
+from customers
+order by rating desc;
+
+
+4) Write a query that totals the orders for each day and places the results in descending order.
+select count(*)
+from orders 
+group by odate
+order by count(*) desc;
+
+----------------Assignment – 9-------------------------------------
+
+Querying Multiple Tables at Once.
+
+1) Write a query that lists each order number followed by the name of the customer who made the order.
+
+select onum, cname  from orders, customers 
+where orders.cnum = customers.cnum;
+
+
+2) Write a query that gives the names of both the salesperson and the customer for each order along with the order number.
+
+
+ select salespeople.sname,customers.cname,orders.onum
+ from orders,customers,salespeople
+ where orders.snum = customers.snum and
+ customers.snum = salespeople.snum;
+
+3) Write a query that produces all customers serviced by salespeople with a commission above 12%. Output the customer’s name, the salesperson’s name, and the salesperson’s rate of commission.
+
+      select customers.cname,salespeople.sname,customers.rating
+    -> from customers,salespeople
+    -> where  customers.snum = salespeople.snum and comm > 0.12;
+
+4) Write a query that calculates the amount of the salesperson’s commission on each order by a customer with a rating above 100.
+
+ select orders.amt * salespeople.comm as "Final Amt"
+ from orders,customers,salespeople
+ where orders.snum = customers.snum and customers.snum = salespeople.snum and       customers.rating > 100;
+
+---------------------SQL Exercise 4----------------------------------
+
+1. Display the minimum Status in the Supplier table.
+select min(status) from s;
+
+
+2. Display the maximum Weight in the Parts table.
+ select max(weight) from p;
+
+
+3. Display the average Weight of the Parts.
+select avg(weight) from parts;
+
+
+4. Display the total Quantity sold for part ‘P1’.
+select sum(qty) from  spj where `p#` = 'p1';
+
+
+5. Display the total Quantity sold for each part.
+select sum(qty) from spj group by `p#`;
+
+
+6. Display the average Quantity sold for each part.
+select avg(qty) from spj group by `p#`;
+
+
+7. Display the maximum Quantity sold for each part, provided the maximum Quantity is greater than 800.
+select max(qty) from spj
+group by `p#` 
+having max(qty) > 800;
+
+
+8. Display the Status and the count of Suppliers with that Status.
+select status, count(*) 
+from s
+group by status;
+
+
+9. Display the count of Projects going on in different cities.
+select count(distinct city) from p;
+
+
+10. What is the difference between COUNT(Status) and COUNT(*) ?
+
+
+11. Display the Status and the Count of Suppliers with that Status in the following format as shown below:-
+Status Count
+Ten 1
+Twenty 2
+Thirty 3
+
+select status, count(*),
+case
+when status = 10 then 'Ten'
+when status = 20 then 'Twenty'
+when status  =30 then 'Thirty'
+end
+group by status 
+from s;
+
+
+
+------------------------------------SQL Exercise 5 --------------------------
+1. Display the Supplier name and the Quantity sold.
+select sname, qty from s , spj
+where s.`s#` = spj.`s#`;
+
+2. Display the Part name and Quantity sold.
+select pname , qty from p, spj
+where p.`p#` = spj.`p#`;
+ 
+3. Display the Project name and Quantity sold.
+select pname, qty from p, spj
+ where p.`p#` = spj.`p#` ;
+
+4. Display the Supplier name, Part name, Project name and Quantity sold.
+select s.sname, p.pname, j.jname , spj.qty from s,p,j,spj
+where spj.`j#` = j.`#j` and spj.`p#` = p.`p#`  and p.city = s.city;
+
+
+5. Display the Supplier name, Supplying Parts to a Project in the same City.
+select sname , `p#` from s,p where s.city = p.city;
+
+6. Display the Part name that is ‘Red’ is color, and the Quantity sold.
+select pname , qty from p,spj 
+where p.`p#`  = spj.`p#` and p.color = 'red'; 
+
+
+7. Display all the Quantity sold by Suppliers with the Status = 20.
+select  qty from spj,s where s.`s#` = spj.`s#` and status = 20;
+
+8. Display all the Parts and Quantity with a Weight > 14.
+select pname, qty from p,spj  where p.`p#` = spj.`p#`  and weight > 14;
+
+9. Display all the Project names and City, which has bought more than 500 Parts.
+select jname, city from j,spj
+ where j.`#j` = spj.`j#` and qty > 500;
+
+
+10. Display all the Part names and Quantity sold that have a Weight less than 15.
+select pname , qty from p,spj
+where p.`p#` = spj.`p#`;
+
+11. Display all the Employee names and the name of their Managers.
+select e1.ename as "EmployeeName" ,e2.ename as "Manager" from emp e1,emp e2 
+where e1.mgr = e2.empno;
+
+
+----------------------Excersie 6 -------------------
+
+Display all the Suppliers with the same Status as the supplier, ‘CLARK’.
+     select * from s
+    -> where status = (select status from s where sname = 'aman');
+
+2. Display all the Employees in the same department as the employee ‘MILLER’.
+
+    select * from emp
+    -> where deptno = (select deptno from emp where ename = 'MILLER');
+
+3. Display all the Parts which have more Weight than all the Red parts.
+select * from p where weight > (select max(weight) from p where color = 'Red');
+
+4. Display all the Projects going on in the same city as the project ‘TAPE’.
+  select * from p
+  where city = (select city from p where city ='TAPE');
+
+5. Display all the Parts with Weight less than all the Green parts.
+  select * from p
+where weight < (select min(weight) from p where color ='Green');
+
+6. Display the name of the Supplier who has sold the maximum Quantity (in one sale).
+select sname from s
+where `s#` = (select `s#` from spj where qty = (Select max(qty) from spj));
+
+7. Display the name of the Employee with the minimum Salary.
+select ename from emp
+where sal = (select min(Sal) from emp);
+
+
+8. Display the name of the Supplier who has sold the maximum overall Quantity (sum of Sales).
+
+9. Display the name of the Department with the maximum number of Employees.
+
+
+----------Assignment – 10-------------------
+Joining a Table to Itself.
+
+1) Write a query that produces all pairs of salespeople who are living in the same city. Exclude combinations of salespeople with themselves as well as duplicate rows with the order reversed.
+
+select distinct s1.sname , s2.sname from s s1,s s2
+ where s1.city = s2.city and s1.sname != s2.sname ;
+
+2) Write a query that produces the names and cities of all customers with the same rating as Hoffman.
+
+select  cname ,city from customers where rating  = (Select rating from customers where cname = 'Hoffman');
+
+select c1.cname , c1.city  from customers c1, customers c2
+where c1.rating = c2.rating and c2.cname  =  'Hoffman';
+
+
+----------------Assignment –11------------------------------------------------------------------------------------------
+Subqueries.
+
+1) Write a query that uses a subquery to obtain all orders for the customer named Cisneros. Assume you do not know his customer number (cnum).
+select * from customers
+where cnum = (select cnum from customers where cname = 'Cisnerous');
+
+
+2) Write a query that produces the names and ratings of all customers who have above-average orders.
+ select cname, rating from customers 
+where cnum in (select cnum from orders where  amt > (select avg(amt) from orders));
+
+3) Write a query that selects the total amount in orders for each salesperson for whom this total is greater than the amount of the largest order in the table.
+
+select  sum(amt) from orders
+group by snum
+having sum(amt)> (Select max(amt) from orders);
+
+
+
+--------------------Assignment – 12------------------------------------------------------------------------------------
+Using the operators IN, ANY, and ALL.
+
+1) Write a query that selects all customers whose ratings are equal to or greater than ANY of Serres’.
+      select * from customers
+    -> where rating >= any(select rating from customers where city = 'serres');
+
+2) Write a query using ANY or ALL that will find all salespeople who have no customers located in their city.
+select sname from salespeople where city != all (Select city from customers);
+
+3) Write a query that selects all orders for amounts greater than any for the customers in London.
+
+select * from orders 
+where amt > any (select amt from orders where cnum in (select cnum from customers where city = 'London'));
+
+
+4) Write the above query using MIN or MAX.
+select * from orders
+where amt > (select min(amt) from orders where cnum in (select cnum  from customers where city  = 'London'));
+
+
+
+
+------------------------Assignment – 13--------------------------------------------
+Using the UNION clause.
+
+1) Create a union of two queries that shows the names, cities, and ratings of all customers. Those with rating of 200 or greater will also have the words “High Rating”, while the others will have the words “Low Rating”.
+ SELECT cname, city, rating, 'High Rating'
+FROM customers
+WHERE rating >= 200
+
+UNION
+
+SELECT cname, city, rating, 'Low Rating'
+FROM customers
+WHERE rating < 200;
+
+2) Write a command that produces the name and number of each salesperson and each customer with more than one current order. Put the results in alphabetical order.
+
+
+select sname ,snum from salespeople
+where snum = (Select snum from salespeople group by snum having count(*)>1)
+
+union
+
+select cname, cnum from customers
+where cnum = (select cnum from customers group by cnum having count(*)>1)
+order by sname;
+
+
+3) Form a union of three queries. Have the first select the snums of all salespeople in San Jose; the second, the cnums of all customers in San Jose; and the third the onums of all orders on October 3. Retain duplicates between the last two queries but eliminate any redundancies between either of them and the first.
+(Note: in the sample tables as given, there would be no such redundancy. This is besides the point.)
+
+
+select snum from salespeople where city = 'San Jose' 
+
+union
+
+select cnum from customers where city  = 'San Jose'
+
+union
+
+select onum from orders where odate = '1990-10-03';
+
+
+-------------------------------------Assignment – 14------------------------------
+
+Entering, Deleting, and Changing Field Values.
+
+1) Write a command that puts the following values, in their given order, into the salespeople table: city – San Jose, name – Blanco, comm – NULL, cnum – 1100.
+insert into salespeople (city ,sname , comm, snum) 
+values('San Jose', 'Blanco', Null,'1100');
+
+
+2) Write a command that removes all orders from customer Clemens from the Orders table.
+Delete  from orders
+where cnum in (Select cnum from customers where cname = 'Clemens');
+
+3) Write a command that increases the rating of all customers in Rome by 100.
+Update customers 
+set ratings =  rating + 100
+where city = 'Rome';
+
+
+4) Salesperson Serres has left the company. Assign her customers to Motika.
+UPDATE Customers
+SET snum = (
+    SELECT snum
+    FROM Salespeople
+    WHERE sname = 'Motika'
+)
+WHERE snum = (
+    SELECT snum
+    FROM Salespeople
+    WHERE sname = 'Serres'
+);
+
+---------------------------Assignment – 15-----------------------------------
+Using Subqueries with DML Commands.
+
+1) Assume there is a table called Multicust, with all of the same column definitions as Salespeople. Write a command that inserts all salespeople with more than one customer into this table.
+ 
+Insert into multicust 
+select * from salespeople
+where snum in (Select snum from customers 
+                group by snum
+                having count(*) > 1);
+
+
+2) Write a command that deletes all customers with no current orders.
+
+Delete  from customers 
+where cnum not in (select cnum from orders);
+
+
+3) Write a command that increases by twenty percent the commissions of all salespeople with total orders above Rs. 3,000.
+
+Update salespeople 
+set comm = comm +  (comm * 0.20)
+where snum = (select snum from orders group by snum having sum(amt) >3000);
+
+
+------------------------Assignment - 16-------------------------------------
+
+Creating Tables and Indexes.
+
+
+1) Write a command that will enable a user to pull orders grouped by date out of the Orders table quickly.
+
+create index index_odate on orders(odate);
+select odate,count(*) from orders
+group by odate;
+ 
+
+2) If the Orders table has already been created, how can you force the onum field to be unique (assume all current values are unique)?
+
+ Alter table orders add unique(onum);
+
+
+3) Create an index that would permit each salesperson to retrieve his or her orders grouped by date quickly.
+
+create index index_snum_odate on orders(snum,odate);
+
+select snum,odate ,count(*) from orders
+group by odate,snum;
+
+4) Let us assume that each salesperson is to have only one customer of a given rating, and that this is currently the case. Enter a command that enforces it.
+
+alter table customers add
+constraints u_snum_rating unique(snum,rating);
+
+
+------------------------Assignment – 17-------------------------------------
+
+Constraining the Values of your data.
+
+1) Create the Orders table so that all onum values as well as all combinations of cnum and snum are different from one another, and so that NULL values are excluded from the date field.
+
+create table Orders (
+onum int unique,
+odate date Not Null,
+snum int,
+cnum int,
+constraint o_snum_cnum unique(cnum , snum)
+);
+
+2) Create the Salespeople table so that the default commission is 10% with no NULLS permitted, snum is the primary key, and all names fall alphabetically between A and M, inclusive (assume all names will be uppercase).
+
+create table Salespeople
+(
+snum int primary key,
+sname varchar(25) check (sname between 'A' and 'M'),
+sal int,
+comm float(7,2) not null 
+default (sal * 0.10) 
+);
+
+3) Create the Orders table, making sure that the onum is greater than the cnum, and the cnum is greater that the snum. Allow no NULLS in any of these three fields.
+
+Create table demo3 (
+onum int primary key,
+cnum int not null,
+snum int not null,
+check(onum > cnum),
+check(cnum > snum)
+);
+
+
+
+
+----------------------Assignment – 18-----------------------------------------
+Maintaining the Integrity of your Data.
+
+1) Create a table called Cityorders. This will contain the same onum, amt and snum fields as the Orders table, and the same cnum and city fields as the Customers table, so that each customer’s order will be entered into this table along with his or her city. Onum will be the primary key of Cityorders. All of the fields in Cityorders will be constrained to match the Customers and Orders tables. Assume the parent keys in these tables already have the proper constraints.
+
+create table Cityorders(
+    onum int primary key,
+    amt float(7,2),
+    snum int,
+    cnum int,
+    city varchar(25),
+
+    constraint fk_co_onum foreign key(onum)
+    references orders(onum),
+    constraint fk_co_cnum foreign key(cnum)
+    references customers(cnum),
+    constraint fk_co_snum foreign key(snum)
+    references salespeople(snum));
+
+
+2) Redefine the Orders table as follows:- add a new column called prev, which will identify, for each order, the onum of the previous order for that current customer. Implement this with a foreign key referring to the Orders table itself. The foreign key should refer as well to the cnum of the customer, providing a definite enforced link between the current order and the one referenced.
+
+alter table orders add prev int,
+add constraint o_prev_ foreign key(prev) 
+references orders(onum),
+add constraint o_c_prev foreign key(prev) 
+references customers(cnum);
+
+
+
+
+
+----------------------Assignment – 19---------------------------------------------
+Views.
+1) Create a view that shows all of the customers who have the highest ratings.
+create view v_customers
+    -> as
+    -> select * from customers where rating  in (select max(rating) from customers);
+
+2) Create a view that shows the number of salespeople in each city.
+create view v_salepeople
+    -> as
+    -> select count(*) from salespeople group by city;
+
+3) Create a view that shows the average and total orders for each salesperson after his or her name. Assume all names are unique.
+create view v_avg_to_orders 
+as 
+select salespeople.sname, avg(onum) , count(onum) 
+from orders ,salespeople
+where orders.snum = salespeople.snum 
+group by salespeople.snum;
+
+4) Create a view that shows each salesperson with multiple customers.
+
+create view v_mutli_cust
+as
+select sname from salespeople 
+where snum in (select snum from customers group by snum having count(cnum) > 1);
+
+
+--------------------Assignment – 20---------------------------------------------
+
+
+Changing Values through Views.
+
+1) Which of these views are updateable (will allow DML operations)?
+#1
+Create View Dailyorders
+as Select Distinct cnum, snum, onum, odate from Orders;
+
+not updateable as its uses the distinct clause.
+#2
+Create View Custotals
+as Select cname, Sum (amt) Sum_Amt from Orders, Customers
+where Orders.cnum=Customers.cnum Group by cname;
+
+not updateable :- it uses the joins , mrf functions
+
+#3
+
+Create view Thirdorders
+as Select * from Dailyorders where odate=’1990-10-03’;
+
+// not updateable as dailyorders which is base table for thirdorders is not updateable;
+
+#4
+Create view Nullcities
+as Select snum, sname, city
+from Salespeople where city is NULL
+OR sname BETWEEN 'A' and 'MZ';
+
+we can update as its a simple view;
+
+
+2) Create a view of the Salespeople table called Commissions. This view will include only the snum and comm fields. Through this view, someone could enter or change commissions, but only to values between .10 and .20.
+
+Create view Commissions
+as 
+select snum,comm  from salespeople where comm between .10 and .20
+with check option;
+
+
+
+
+3) Some SQL implementations have a built-in constant representing the current date, sometimes called “CURDATE” or “SYSDATE”. The word SYSDATE can therefore be used in a SQL statement, and be replaced by the current date when the value is accessed by commands such as Select or Insert. We will use a view of the Orders table called Entryorders to insert rows into the Orders table. Create the Orders table, so that SYSDATE is automatically inserted for odate if no value is given. Then create the Entryorders view so that no values can be given.
+
+
+ALTER TABLE ORDERS 
+MODIFY Odate DATETIME DEFAULT CURRENT_TIMESTAMP;
+
+create view Entryorders
+as
+select * from orders;
+
+insert into Entryorders values(3012,180.56, Null, 2003,1005,Null);
+// it will give null because we have explicitly given the value.
+
+INSERT INTO Entryorders(Onum, Amt, Cnum, Snum) VALUES(3011, 1631, 2004, 1003);
+// here we have not taken the odate but in base table we have set the default value so it will take the current date.
+
+
+
+---------------------Assignment - 21--------------------
+Grant and Revoke.
+
+1) Give Amit the right to change the ratings of the customers.
+grant update on Kharghar.customers to dbt@localhost;
+
+2) Give Manoj the right to give other users the right to query the Orders table.
+
+GRANT SELECT
+ON Orders
+TO 'Manoj'@'localhost'
+WITH GRANT OPTION;
+
+
+
+3) Take the INSERT privilege on Salespeople away from Ajita.
+revoke insert on Kharghar.salespeople from ajita@localhost;
+
+4) Grant Abhijeet the right to insert or update the Customers table while keeping her possible rating values in the range of 100 to 500.
+
+SELECT *
+FROM Customers
+WHERE rating BETWEEN 100 AND 500
+WITH CHECK OPTION;
+
+GRANT INSERT, UPDATE
+ON Abhijeet_Customers
+TO 'Abhijeet'@'localhost';
+
+
+5) Allow Vikram to query the Customers table, but restrict his access to those customers whose rating is the lowest.
+
+CREATE VIEW Vikram_Customers AS
+SELECT *
+FROM Customers
+WHERE rating = (SELECT MIN(rating) FROM Customers);
+
+GRANT SELECT
+ON Vikram_Customers
+TO 'Vikram'@'localhost';
+
+
+
